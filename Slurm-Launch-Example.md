@@ -89,8 +89,12 @@ export LD_LIBRARY_PATH=$HOME/src/chaos/linux-gcc/lib:$LD_LIBRARY_PATH
 # first 2 nodes doing xmain
 export SOS_APP_RANKS_PER_NODE=8
 ranks=$(expr ${SOS_APP_RANKS_PER_NODE} \* ${num_xmains})
+# Tell SOS what "rank" it's listeners should start with - the
+# aggregator was "rank" 0, so these nodes' listeners will start at 1
 export SOS_LISTENER_RANK_OFFSET=1
+# Where should TAU write the profile data?
 export PROFILEDIR=profiles_xmain
+# Go!  in the background, so we can continue launching srun calls
 cmd="srun -u -n ${ranks} -N ${num_xmains} -c 2 --hint=multithread --nodelist=${mainnode} ./xmain"
 echo ${cmd}
 ${cmd} > ${xmainOut} 2>&1 &
@@ -102,8 +106,12 @@ ${cmd} > ${xmainOut} 2>&1 &
 # last 2 nodes doing reader
 export SOS_APP_RANKS_PER_NODE=4
 ranks=$(expr ${SOS_APP_RANKS_PER_NODE} \* ${num_readers})
+# Tell SOS what "rank" it's listeners should start with - the
+# aggregator was "rank" 0, so these nodes' listeners will start at 3
 export SOS_LISTENER_RANK_OFFSET=$(expr ${num_xmains} + 1)
+# Where should TAU write the profile data?
 export PROFILEDIR=profiles_reader2
+# Go!  in the foreground, so when reader2 exits, the launch script will exit.
 cmd="srun -u -n ${ranks} -N ${num_readers} -c 2 --hint=multithread --nodelist=${readernode} ./reader2 5 x z"
 echo ${cmd}
 ${cmd} > ${readOut} 2>&1
