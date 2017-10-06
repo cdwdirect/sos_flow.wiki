@@ -1,4 +1,4 @@
-Building on Titan is somewhat straightforward, as the software pre-requisites are already installed on the system.  To set up your environment, do the following:
+Building on Titan is somewhat straightforward, as the software pre-requisites are already installed on the system.  EVPath is installed as a module, and SQLite3 is in installed in the system directory. To set up your environment, do the following:
 
 * Load modules
 ```
