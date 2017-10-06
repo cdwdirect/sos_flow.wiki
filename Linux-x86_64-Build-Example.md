@@ -6,7 +6,8 @@ Building on for x86_64 is somewhat straightforward, but you may have to build so
 wget https://sqlite.org/2017/sqlite-autoconf-3200100.tar.gz
 tar -xvzf sqlite-autoconf-3200100.tar.gz
 cd sqlite-autoconf-3200100
-./configure --prefix=/path/to/where/sqlite/will/be/installed
+export SQLITE3_DIR=/path/to/where/sqlite/will/be/installed
+./configure --prefix=${SQLITE3_DIR}
 make
 make install
 ```
@@ -22,6 +23,8 @@ perl ./chaos_build.pl
 ```
 * Set environment variables
 ```
+# set path to Sqlite3
+PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${SQLITE3_DIR}/lib/pkgconfig
 # set path to Flexpath/EVPath (see above)
 PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${FLEXPATH_DIR}/lib/pkgconfig
 
