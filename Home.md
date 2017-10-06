@@ -25,3 +25,4 @@ Full documentation is (will be?) available at: http://sos-flow.readthedocs.io/en
 * EVPath ([EVPath web page](https://www.cc.gatech.edu/systems/projects/EVPath/))
 * Working C compiler (i.e. gcc)
 * Working MPI implementation (i.e. OpenMPI, MPICH, MVAPICH, etc.)
+* Python for runtime analysis (v2 or v3)
