@@ -1,9 +1,11 @@
-Welcome to the sos_flow wiki!
+# Welcome to the sos_flow wiki!
+
+## Overview
 
 On this page, there will be several links to get you up and running with different examples. In particular, we plan to have build instructions for:
 
-* Cray XK7 (i.e. [Titan](https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/))
-* Cray XC40 (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/))
+* Cray XK7 (i.e. [Titan](https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/), using ALPS and Slurm)
+* Cray XC40 (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/), using ALPS and PBS)
 * Linux x86_64 (i.e. vanilla MPI)
 
 ...and launch examples for:
@@ -16,3 +18,8 @@ On this page, there will be several links to get you up and running with differe
 * TAU ([TAU webpage](http://tau.uoregon.edu))
 
 Full documentation is available at: http://sos-flow.readthedocs.io/en/master/
+
+## Requirements
+
+* Sqlite3
+* EVPath
