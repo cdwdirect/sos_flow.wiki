@@ -10,7 +10,7 @@ On this page, there will be several links to get you up and running with differe
 
 ...and launch examples for:
 
-* [PBS](PBS-Launch-Example)
+* [PBS-with-ALPS-Example](PBS-Launch-Example)
 * [Slurm](Slurm-Launch-Example)
 
 ...and integration examples for:
