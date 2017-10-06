@@ -13,6 +13,6 @@ On this page, there will be several links to get you up and running with differe
 
 ...and integration examples for:
 
-* TAU ([TAU webpage](http://tau.uoregon.edu)
+* TAU ([TAU webpage](http://tau.uoregon.edu))
 
 Full documentation is available at: http://sos-flow.readthedocs.io/en/master/
