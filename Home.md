@@ -6,7 +6,7 @@ On this page, there will be several links to get you up and running with differe
 
 * [Cray XK7](https://github.com/cdwdirect/sos_flow/wiki/Cray-XK7-(Titan)-build-example) (i.e. [Titan](https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/), using ALPS and Slurm)
 * [Cray XC40](https://github.com/cdwdirect/sos_flow/wiki/Cray-XC40-(Cori)-Example) (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/), using ALPS and PBS)
-* Linux x86_64 (i.e. vanilla MPI)
+* [Linux x86_64](https://github.com/cdwdirect/sos_flow/wiki/Linux-x86_64-example) (i.e. vanilla MPI)
 
 ...and launch examples for:
 
