@@ -1,8 +1,8 @@
 Below is a sample Slurm script that uses ```srun``` to launch applications. In this example, one application is using 2 nodes, another is using 2 nodes, and the SOS aggregator is running on 1 node. In this example, the applications were compiled with TAU measurement support, and TAU was configured to send data to SOS. The TAU and SOS integration is such that TAU will fork-exec the sosd listener daemons on each node if there isn't one running already. This is necessary because Slurm will only allow 1 application to be launched with ```srun``` on each node.
 
-Note - this example assumes that all executables are in the current working directory.
+_Note - this example assumes that all executables are in the current working directory._
 
-Another Note - On some systems, Slurm allows multiple applications to be launched through ```srun``` per node, so in this example, the nodes in the allocation will be manually split. This is not true for ```srun``` on all systems!
+_Another Note - On some systems, Slurm allows multiple applications to be launched through_ ```srun``` _per node, so in this example, the nodes in the allocation will be manually split. This is not true for_ ```srun``` _on all systems!
 
 ```
 #!/bin/bash
