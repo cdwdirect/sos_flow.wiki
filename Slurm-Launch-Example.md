@@ -2,7 +2,7 @@ Below is a sample Slurm script that uses ```srun``` to launch applications. In t
 
 _Note - this example assumes that all executables are in the current working directory._
 
-_Another Note - On some systems, Slurm allows multiple applications to be launched through_ ```srun``` _per node, so in this example, the nodes in the allocation will be manually split. This is not true for_ ```srun``` _on all systems!
+_Another Note - On some systems, Slurm allows multiple applications to be launched through_ ```srun``` _per node, so in this example, the nodes in the allocation will be manually split. This is not true for_ ```srun``` _on all systems!_
 
 ```
 #!/bin/bash
