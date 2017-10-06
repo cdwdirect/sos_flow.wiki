@@ -1,4 +1,6 @@
-Below is a sample PBS script that uses ALPS (aprun) to launch applications.  In this example, one application is using 4 nodes, another is using 1 node, and the SOS aggregator is running on 1 node.  In this example, the applications were compiled with TAU measurement support, and TAU was configured to send data to SOS.  The TAU and SOS integration is such that TAU will fork-exec the ```sosd``` listener daemons on each node if there isn't one running already.  This is necessary because ALPS will only allow 1 application to be launched with ```aprun``` on each node.
+Below is a sample PBS script that uses ALPS (i.e. aprun) to launch applications.  In this example, one application is using 4 nodes, another is using 1 node, and the SOS aggregator is running on 1 node.  In this example, the applications were compiled with TAU measurement support, and TAU was configured to send data to SOS.  The TAU and SOS integration is such that TAU will fork-exec the ```sosd``` listener daemons on each node if there isn't one running already.  This is necessary because ALPS will only allow 1 application to be launched with ```aprun``` on each node.
+
+_Note - this example assumes that all executables are in the current working directory. Not all filesystems are accessible from the compute nodes on Cray systems, and not all accessible filesystems are writable._
 
 ```
 #!/bin/bash -l
