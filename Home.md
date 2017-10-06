@@ -4,9 +4,9 @@
 
 On this page, there will be several links to get you up and running with different examples. In particular, we plan to have build instructions for:
 
-* [Cray XK7](https://github.com/cdwdirect/sos_flow/wiki/Cray-XK7-(Titan)-Build-Example) (i.e. [Titan](https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/), using ALPS and Slurm)
-* [Cray XC40](https://github.com/cdwdirect/sos_flow/wiki/Cray-XC40-(Cori)-Build-Example) (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/), using ALPS and PBS)
-* [Linux x86_64](https://github.com/cdwdirect/sos_flow/wiki/Linux-x86_64-Build-Example) (i.e. vanilla MPI)
+* [Cray XK7](Cray-XK7-(Titan)-Build-Example) (i.e. [Titan](https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/), using ALPS and Slurm)
+* [Cray XC40](Cray-XC40-(Cori)-Build-Example) (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/), using ALPS and PBS)
+* [Linux x86_64](Linux-x86_64-Build-Example) (i.e. vanilla MPI)
 
 ...and launch examples for:
 
@@ -15,7 +15,7 @@ On this page, there will be several links to get you up and running with differe
 
 ...and integration examples for:
 
-* TAU ([TAU web page](http://tau.uoregon.edu))
+* [TAU](TAU-Integration-Example) ([TAU web page](http://tau.uoregon.edu))
 
 Full documentation is (will be?) available at: http://sos-flow.readthedocs.io/en/master/
 
