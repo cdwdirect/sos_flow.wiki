@@ -79,7 +79,7 @@ aprun -n 1 -N 1 ${sos_cmd} -k 0 -r aggregator &
 sleep 5 
 
 ###
-# --------- Launch the listener app in the pipeline ----------- #
+# --------- Launch the reader app in the pipeline ----------- #
 ###
 
 # 1 node doing reader
@@ -97,6 +97,10 @@ aprun -n 16 -N 16 ./reader2 5 x z > ${readOut}  2>&1 &
 # Wait a bit.  Just to be safe...
 sleep 3
 
+###
+# --------- Launch the writer app in the pipeline ----------- #
+###
+
 # last 4 nodes doing xmain
 # ALPS will take the third, fourth, fifth, sixth nodes of the allocation
 # Tell SOS how many application ranks per node there are
@@ -110,7 +114,9 @@ export PROFILEDIR=profiles_xmain
 # Go!  in the foreground, so when xmain exits, the PBS allocation will exit.
 aprun -n 64 -N 16 ./xmain > ${xmainOut} 2>&1
 
-# wait for clean exit
+# sleep a few seconds...
 sleep 3
+
+# wait for clean exit - i.e. all aprun calls have exited
 wait
 ```
