@@ -15,11 +15,13 @@ On this page, there will be several links to get you up and running with differe
 
 ...and integration examples for:
 
-* TAU ([TAU webpage](http://tau.uoregon.edu))
+* TAU ([TAU web page](http://tau.uoregon.edu))
 
 Full documentation is available at: http://sos-flow.readthedocs.io/en/master/
 
-## Requirements
+## Software Requirements
 
-* Sqlite3
-* EVPath
+* Sqlite3 ([SQLite web page](https://www.sqlite.org))
+* EVPath ([EVPath web page](https://www.cc.gatech.edu/systems/projects/EVPath/))
+* Working C compiler (i.e. gcc)
+* Working MPI implementation (i.e. OpenMPI, MPICH, MVAPICH, etc.)
