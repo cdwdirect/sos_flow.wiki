@@ -17,7 +17,7 @@ On this page, there will be several links to get you up and running with differe
 
 * TAU ([TAU web page](http://tau.uoregon.edu))
 
-Full documentation is available at: http://sos-flow.readthedocs.io/en/master/
+Full documentation is (will be?) available at: http://sos-flow.readthedocs.io/en/master/
 
 ## Software Requirements
 
