@@ -16,7 +16,7 @@ On this page, there will be several links to get you up and running with differe
 
 ...and integration examples for:
 
-* [TAU](TAU-Integration-Example) ([TAU web page](http://tau.uoregon.edu))
+* [TAU](TAU-Integration-Example-with-MPI,-ADIOS-support) ([TAU web page](http://tau.uoregon.edu))
 
 Full documentation is (will be?) available at: http://sos-flow.readthedocs.io/en/master/
 
