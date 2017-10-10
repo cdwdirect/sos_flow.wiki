@@ -1,3 +1,40 @@
+# Overview
+The TAU Performance Measurement System has integrated with SOS so that TAU data is automatically aggregated over SOS on demand, periodically, or at the end of execution for single applications, pipelines, coupled applications or workflows.  All TAU metadata, timers and counters are aggregated over SOS for the purposes of integrated analysis, runtime monitoring and/or visualization.  For more information, see the paper by Wood et. al, [_A Scalable Observation System for Introspection and In Situ Analytics_](http://ieeexplore.ieee.org/abstract/document/7830466/).
+
+# Building TAU with SOS support
+The latest TAU release is available for download at [http://tau.uoregon.edu/tau.tgz](http://tau.uoregon.edu/tau.tgz).  (For newer versions, please contact the [TAU team](mailto:tau-bugs@cs.uoregon.edu) at the University of Oregon).
+
+Steps for building TAU with SOS support:
+## Download TAU
+```
+wget http://tau.uoregon.edu/tau.tgz
+tar -xzf tau.tgz
+cd tau-2.26.3
+```
+## Configure TAU
+Add the SOS installation path to the TAU configuration like so:
+```
+./configure -sos=/path/to/sos/installation ...
+```
+...adding whatever other TAU configuration options you require, such as -mpi, -pthread, -ompt (for OpenMP support), -adios (for ADIOS support), etc.  For example, here is a configuration that includes many of the commonly used features in TAU (on a Cray XK7):
+```
+    ./configure \
+    -arch=craycnl \
+    -iowrapper -mpi -pthread -bfd=download -unwind=download \
+    -pdt=${pdtdir} \
+    -pdt_c++=g++ \
+    -prefix=${instdir}/tau \
+    -sos=${sosdir} \
+    -adios=${ADIOS_DIR} \
+    -ompt=download \
+    -cuda=${CRAY_CUDATOOLKIT_DIR} \
+    -cupti=${CRAY_CUDATOOLKIT_DIR}/extras/CUPTI \
+    -papi=${PAPI_PATH}
+    make -j4 install
+```
+These and other TAU configuration options are explained with ```./configure -help```, or see the documentation at the [TAU website](http://tau.uoregon.edu).
+
+# Adding TAU to an application (link only)
 For linking SOS/TAU into your application(s), it is straightforward. For example, on Titan, assume that there is a build of TAU in /ccs/proj/csc143/tau_mona/titan.gnu/tau.  Also assume that TAU was built with GNU compilers and with MPI, pthread, SOS and ADIOS support.  To link TAU into your example, set the following environment variables before linking your application:
 ```
 TAU_ROOT=/ccs/proj/csc143/tau_mona/titan.gnu/tau
