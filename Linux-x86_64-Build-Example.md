@@ -38,6 +38,7 @@ export CXX=CC
 * Get the SOS source code:
 ```
 git clone git@github.com:cdwdirect/sos_flow.git
+cd sos_flow
 git checkout master
 mkdir build-linux
 cd build-linux
@@ -49,7 +50,7 @@ sosdir=$HOME/path/to/sos/installation/prefix
 cmake \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DSOS_EVPATH_EXTRA_LIBS="-lffs -ldill -lcercs_env -latl -levpath" \
-        -DCMAKE_INSTALL_PREFIX=${sosdir} \
+        -DCMAKE_INSTALL_PREFIX=/path/to/where/sos/should/be/installed \
         -DCMAKE_C_COMPILER=gcc \
         -DCMAKE_CXX_COMPILER=g++ \
         -DSOSD_CLOUD_SYNC_WITH_EVPATH=TRUE \
