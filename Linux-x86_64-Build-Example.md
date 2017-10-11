@@ -23,17 +23,15 @@ perl ./chaos_build.pl
 ```
 * Set environment variables
 ```
-# set path to Sqlite3
+# set path to Sqlite3 (not necessary if system installed)
 PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${SQLITE3_DIR}/lib/pkgconfig
 # set path to Flexpath/EVPath (see above)
 PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${FLEXPATH_DIR}/lib/pkgconfig
 
-# For tracking the environment that SOS is built in:
+# For tracking the environment that SOS is built in: (optional)
 export SOS_HOST_KNOWN_AS="\"Name of My Cluster\""
 export SOS_HOST_NODE_NAME="\"$(uname -n)\""
 export SOS_HOST_DETAILED="\"$(uname -o) $(uname -r) $(uname -m)\""
-export CC=cc
-export CXX=CC
 ```
 * Get the SOS source code:
 ```
