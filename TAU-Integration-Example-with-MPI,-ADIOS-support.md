@@ -50,7 +50,7 @@ Add the SOS installation path to the TAU configuration like so:
     -prefix=${instdir}/tau \
     -sos=${sosdir} \
     -adios=${ADIOS_DIR} \
-    -ompt=download \
+    -openmp \
     -cuda=${CRAY_CUDATOOLKIT_DIR} \
     -cupti=${CRAY_CUDATOOLKIT_DIR}/extras/CUPTI \
     -papi=${PAPI_PATH}
