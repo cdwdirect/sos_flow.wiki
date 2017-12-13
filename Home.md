@@ -22,8 +22,33 @@ Full documentation is (will be?) available at: http://sos-flow.readthedocs.io/en
 
 ## Software Requirements
 
-* Sqlite3 ([SQLite web page](https://www.sqlite.org))
-* EVPath ([EVPath web page](https://www.cc.gatech.edu/systems/projects/EVPath/))
+### Required:
+
 * Working C compiler (i.e. gcc)
+* Sqlite3 ([SQLite3 web page](https://www.sqlite.org))
+
+_Quick instructions for building SQLite3 (version numbers may vary):_
+```
+wget https://www.sqlite.org/2017/sqlite-autoconf-3210000.tar.gz
+tar -xvzf sqlite-autoconf-3210000.tar.gz
+cd sqlite-autoconf-3210000
+./configure --prefix=/desired/path/to/sqlite3/installation
+make
+make install
+```
+
+* EVPath ([EVPath web page](https://www.cc.gatech.edu/systems/projects/EVPath/))
+
+_Quick instructions for building EVPath (chaos libraries):_
+```
+mkdir chaos
+cd chaos
+wget http://www.cc.gatech.edu/systems/projects/EVPath/chaos_bootstrap.pl
+perl ./chaos_bootstrap.pl adios-1.13 /desired/path/to/evpath/installation
+perl ./chaos_build.pl
+```
+
+### Optional:
+
 * Working MPI implementation (i.e. OpenMPI, MPICH, MVAPICH, etc.)
 * Python for runtime analysis (v2 or v3)
