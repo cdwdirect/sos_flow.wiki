@@ -52,3 +52,4 @@ perl ./chaos_build.pl
 
 * Working MPI implementation (i.e. OpenMPI, MPICH, MVAPICH, etc.)
 * Python for runtime analysis (v2 or v3)
+* Munge library (MUNGE (MUNGE Uid 'N' Gid Emporium) is an authentication service for creating and validating credentials.)  See [the Munge web page](https://dun.github.io/munge/) for more information.
