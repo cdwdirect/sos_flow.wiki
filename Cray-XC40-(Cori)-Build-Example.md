@@ -1,10 +1,21 @@
 _PLEASE NOTE: if you are using ADIOS 1.13 in your application, you'll likely need a special version of Flexpath/EVPath - please set the $FLEXPATH_DIR environment variable manually in that case, rather than loading the Flexpath module._
 
-Building on Cori is somewhat straightforward, as some of the software pre-requisites are already installed on the system.  EVPath is *not* available as a module, but SQLite3 is in installed in the system directory. To set up your environment, do the following:
+Building on Cori is somewhat straightforward, as some of the software pre-requisites are already installed on the system.  EVPath is *not* available as a module, but SQLite3 is in installed in the system directory.  Unfortunately, the SQLite3 library is not a static library, and the compiler default is to perform static links. To set up your environment, do the following:
+
+* Build SQLite3
+See instructions on the main page.
 
 * Build EVPath
 Follow the instructions on the main page of this wiki, but before running chaos_build.pl, read and follow the instructions at the bottom of the chaos_build_config file.  To summarize, do this:
 ```
+mkdir chaos
+cd chaos
+wget http://www.cc.gatech.edu/systems/projects/EVPath/chaos_bootstrap.pl
+perl ./chaos_bootstrap.pl adios-1.13 /desired/path/to/evpath/installation
+```
+edit the chaos_build_config file, then run:
+```
+perl ./chaos_build.pl
 ```
 
 * Load modules  (see note, above)
