@@ -5,7 +5,7 @@ Building on Titan is somewhat straightforward, as the software pre-requisites ar
 * Load modules  (see note, above)
 ```
 module swap PrgEnv-pgi PrgEnv-gnu
-module load cmake
+module load cmake3/3.6.1
 module load flexpath/1.12
 ```
 * Get the SOS source code:
