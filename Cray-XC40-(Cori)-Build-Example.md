@@ -37,7 +37,9 @@ cd build-cori-knl
 * Configure with cmake:
 ```
 # set an installation prefix location, or just "." for testing
-sosdir=$HOME/path/to/sos/installation/prefix
+sosdir=/path/to/sos/installation/prefix
+FLEXPATH_DIR=/path/to/chaos/installation
+SQLite3_DIR=/path/to/sqlite3/installation
 cmake \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DBUILD_SHARED_LIBS=FALSE \
@@ -46,6 +48,7 @@ cmake \
         -DCMAKE_CXX_COMPILER=CC \
         -DSOS_CLOUD_SYNC_WITH_EVPATH=TRUE \
         -DEVPath_DIR=${FLEXPATH_DIR} \
+        -DSQLite3_DIR=${SQLite3_DIR} \
         ..
 ```
 * Compile!
