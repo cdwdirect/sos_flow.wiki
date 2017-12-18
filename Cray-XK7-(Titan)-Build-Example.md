@@ -11,6 +11,7 @@ module load flexpath/1.12
 * Get the SOS source code:
 ```
 git clone git@github.com:cdwdirect/sos_flow.git
+cd sos_flow
 git checkout master
 mkdir build-titan
 cd build-titan
