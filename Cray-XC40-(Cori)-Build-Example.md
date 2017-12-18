@@ -1,6 +1,4 @@
-_PLEASE NOTE: if you are using ADIOS 1.13 in your application, you'll likely need a special version of Flexpath/EVPath - please set the $FLEXPATH_DIR environment variable manually in that case, rather than loading the Flexpath module._
-
-Building on Cori is somewhat straightforward, as some of the software pre-requisites are already installed on the system.  EVPath is *not* available as a module, but SQLite3 is in installed in the system directory.  Unfortunately, the SQLite3 library is not a static library, and the compiler default is to perform static links. To set up your environment, do the following:
+Building on Cori is slightly more complicated than Titan, because some dependencies (EVPath, SQLite3) have to be built first.  EVPath is *not* available as a module, but SQLite3 is installed in the system directory.  Unfortunately, the SQLite3 library is not a static library, and the compiler default is to perform static links. To set up your environment, do the following:
 
 * Load modules  (see note, above)
 ```
