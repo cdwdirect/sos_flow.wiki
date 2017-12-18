@@ -22,6 +22,7 @@ cd build-titan
 sosdir=$HOME/path/to/sos/installation/prefix
 cmake \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DBUILD_SHARED_LIBS=FALSE \
         -DCMAKE_INSTALL_PREFIX=${sosdir} \
         -DCMAKE_C_COMPILER=cc \
         -DCMAKE_CXX_COMPILER=CC \
