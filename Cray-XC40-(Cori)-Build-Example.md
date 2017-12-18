@@ -2,6 +2,15 @@ _PLEASE NOTE: if you are using ADIOS 1.13 in your application, you'll likely nee
 
 Building on Cori is somewhat straightforward, as some of the software pre-requisites are already installed on the system.  EVPath is *not* available as a module, but SQLite3 is in installed in the system directory.  Unfortunately, the SQLite3 library is not a static library, and the compiler default is to perform static links. To set up your environment, do the following:
 
+* Load modules  (see note, above)
+```
+module unload darshan
+module swap PrgEnv-intel PrgEnv-gnu
+module swap craype-haswell craype-mic-knl
+module load papi
+module load cmake
+```
+
 * Build SQLite3
 See instructions on the main page.
 
@@ -18,14 +27,6 @@ edit the chaos_build_config file, then run:
 perl ./chaos_build.pl
 ```
 
-* Load modules  (see note, above)
-```
-module unload darshan
-module swap PrgEnv-intel PrgEnv-gnu
-module swap craype-haswell craype-mic-knl
-module load papi
-module load cmake
-```
 * Get the SOS source code:
 ```
 git clone git@github.com:cdwdirect/sos_flow.git
