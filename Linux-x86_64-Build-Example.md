@@ -2,7 +2,6 @@ _PLEASE NOTE: if you are using ADIOS 1.13 in your application, you'll likely nee
 
 Building on for x86_64 is somewhat straightforward, but you may have to build some pre-requisite software.  See the main wiki page for details.
 
-```
 * Get the SOS source code:
 ```
 git clone git@github.com:cdwdirect/sos_flow.git
