@@ -28,9 +28,7 @@ cmake \
         -DCMAKE_CXX_COMPILER=CC \
         -DSOS_CLOUD_SYNC_WITH_EVPATH=TRUE \
         -DEVPath_DIR=${FLEXPATH_DIR} \
-        -DMPI_C_NO_INTERROGATE=TRUE \
-        -DMPI_C_COMPILER=cc \
-        -DMPI_CXX_COMPILER=CC ..
+        ..
 ```
 * Compile!
 ```
