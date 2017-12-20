@@ -28,7 +28,7 @@ Full SOS API documentation is (will be?) available at: http://sos-flow.readthedo
 * Sqlite3 ([SQLite3 web page](https://www.sqlite.org))
 
 _Quick instructions for building SQLite3 (version numbers may vary):_
-```
+```bash
 wget https://www.sqlite.org/2017/sqlite-autoconf-3210000.tar.gz
 tar -xvzf sqlite-autoconf-3210000.tar.gz
 cd sqlite-autoconf-3210000
@@ -40,7 +40,7 @@ make install
 * EVPath ([EVPath web page](https://www.cc.gatech.edu/systems/projects/EVPath/))
 
 _Quick instructions for building EVPath (chaos libraries):_
-```
+```bash
 mkdir chaos
 cd chaos
 wget http://www.cc.gatech.edu/systems/projects/EVPath/chaos_bootstrap.pl
