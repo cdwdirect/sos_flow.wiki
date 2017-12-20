@@ -3,13 +3,13 @@ _PLEASE NOTE: if you are using ADIOS 1.13 in your application, you'll likely nee
 Building on Titan is somewhat straightforward, as the software pre-requisites are already installed on the system.  EVPath is installed as a module, and SQLite3 is in installed in the system directory. To set up your environment, do the following:
 
 * Load modules  (see note, above)
-```
+```bash
 module swap PrgEnv-pgi PrgEnv-gnu
 module load cmake3/3.6.1
 module load flexpath/1.12
 ```
 * Get the SOS source code:
-```
+```bash
 git clone git@github.com:cdwdirect/sos_flow.git
 cd sos_flow
 git checkout master
@@ -17,7 +17,7 @@ mkdir build-titan
 cd build-titan
 ```
 * Configure with cmake:
-```
+```bash
 # set an installation prefix location, or just "." for testing
 sosdir=$HOME/path/to/sos/installation/prefix
 cmake \
@@ -31,7 +31,7 @@ cmake \
         ..
 ```
 * Compile!
-```
+```bash
 make -j4
 make install
 ```
