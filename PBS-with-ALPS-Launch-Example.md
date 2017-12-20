@@ -4,7 +4,7 @@ _Note - this example assumes that all executables are in the current working dir
 
 _Another Note - ALPS only allows 1 application to be launched through_ ```aprun``` _per node, so the nodes in the allocation will be automatically split.  This is not true for_ ```mpirun``` _on other systems!_
 
-```
+```bash
 #!/bin/bash -l
 #PBS -N test 
 #PBS -q debug 
