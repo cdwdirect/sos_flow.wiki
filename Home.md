@@ -5,7 +5,7 @@
 On this page, there will be several links to get you up and running with different examples. In particular, we plan to have build instruction examples for:
 
 * [Cray XK7](Cray-XK7-(Titan)-Build-Example) (i.e. [Titan](https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/), using ALPS and Slurm)
-* [Cray XC40](Cray-XC40-(Cori)-Build-Example) (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/), using ALPS and PBS)
+* [Cray XC40](Cray-XC40-(Cori)-Build-Example) (i.e. [Cori](http://www.nersc.gov/users/computational-systems/cori/), using ALPS and PBS and [Theta](https://www.alcf.anl.gov/theta))
 * [Linux x86_64](Linux-x86_64-Build-Example) (i.e. vanilla MPI)
 
 ...and launch examples for:
