@@ -6,19 +6,20 @@ The latest TAU release is available for download at [http://tau.uoregon.edu/tau.
 
 Steps for building TAU with SOS support:
 ## Download TAU
-```
+```bash
 wget http://tau.uoregon.edu/tau.tgz
 tar -xzf tau.tgz
+# the version number may vary
 cd tau-2.26.3
 ```
 ## Configure TAU
 ### GNU compilers
 Add the SOS installation path to the TAU configuration like so:
-```
+```bash
 ./configure -sos=/path/to/sos/installation ...
 ```
 ...adding whatever other TAU configuration options you require, such as -mpi, -pthread, -ompt (for OpenMP support), -adios (for ADIOS support), etc.  For example, here is a configuration that includes many of the commonly used features in TAU (on a Cray XK7):
-```
+```bash
     ./configure \
     -arch=craycnl \
     -iowrapper -mpi -pthread -bfd=download -unwind=download \
@@ -37,11 +38,11 @@ These and other TAU configuration options are explained with ```./configure -hel
 
 ### PGI compilers
 Add the SOS installation path to the TAU configuration like so:
-```
+```bash
 ./configure -sos=/path/to/sos/installation ...
 ```
 ...adding whatever other TAU configuration options you require, such as -mpi, -pthread, -ompt (for OpenMP support), -adios (for ADIOS support), etc.  For example, here is a configuration that includes many of the commonly used features in TAU (on a Cray XK7):
-```
+```bash
     ./configure \
     -arch=craycnl \
     -iowrapper -mpi -pthread -bfd=download -unwind=download \
@@ -63,7 +64,7 @@ For linking SOS/TAU into your application(s), it is straightforward.
 ## GNU compilers:
 For example, on Titan, assume that there is a build of TAU in /ccs/proj/csc143/CODAR_Demo/titan.gnu/tau.  Also assume that TAU was built with GNU compilers and with MPI, pthread, SOS and ADIOS support.
 To link TAU into your example, set the following environment variables before linking your application:
-```
+```bash
 TAU_ROOT=/ccs/proj/csc143/CODAR_Demo/titan.gnu/tau
 TAU_ARCH=craycnl
 TAU_CONFIG=tau-gnu-mpi-pthread-pdt-sos-adios
@@ -71,7 +72,7 @@ export TAU_MAKEFILE=${TAU_ROOT}/${TAU_ARCH}/lib/Makefile.${TAU_CONFIG}
 export PATH=${TAU_ROOT}/${TAU_ARCH}/bin:${PATH}
 ```
 If you just want to link TAU into your application, add the output from ```tau_cc.sh -tau:showlibs``` to your list of libraries (your output may be different):
-```
+```bash
 -L/opt/cray/mpt/7.5.2/gni/mpich-gnu/4.9/lib \
 -L/ccs/proj/csc143/CODAR_Demo/titan.gnu/tau/craycnl/lib \
 -lTauMpi-gnu-mpi-pthread-pdt-sos-adios -lpthread -lrt -lmpich -lrt \
@@ -100,7 +101,7 @@ If you just want to link TAU into your application, add the output from ```tau_c
 ## PGI compilers:
 For example, on Titan, assume that there is a build of TAU in /ccs/proj/csc143/tau_mona/titan.pgi/tau.  Also assume that TAU was built with PGI compilers and with MPI, pthread, SOS and ADIOS support.
 To link TAU into your example, set the following environment variables before linking your application:
-```
+```bash
 TAU_ROOT=/ccs/proj/csc143/tau_mona/titan.pgi/tau
 TAU_ARCH=craycnl
 TAU_CONFIG=tau-mpi-pthread-pdt-sos-adios-pgi
@@ -108,7 +109,7 @@ export TAU_MAKEFILE=${TAU_ROOT}/${TAU_ARCH}/lib/Makefile.${TAU_CONFIG}
 export PATH=${TAU_ROOT}/${TAU_ARCH}/bin:${PATH}
 ```
 If you just want to link TAU into your application, add the output from ```tau_cc.sh -tau:showlibs``` to your list of libraries (your output may be different):
-```
+```bash
 -L/opt/cray/mpt/7.5.2/gni/mpich-pgi/15.3/lib \
 -L/ccs/proj/csc143/tau_mona/titan.pgi/tau/craycnl/lib \
 -lTauMpi-mpi-pthread-pdt-sos-adios-pgi -lpthread -lrt -lmpichcxx_pgi -lmpich_pgi -lrt \
@@ -129,15 +130,15 @@ If you just want to link TAU into your application, add the output from ```tau_c
 -fPIC -ldl -lm -L/opt/pgi/17.7.0/linux86-64/17.7/bin/../lib -lstdc++ -lstdc++
 ```
 Or, in your Makefile you can add the following to the list of libraries:
-```
+```Makefile
 TAU_LIBRARIES=$(shell tau_cc.sh -tau:showlibs) 
 ```
 If you are using ADIOS, change this line in your Makefile/configuration from this:
-```
+```Makefile
 ADIOS_LIBS=$(shell ${ADIOSDIR}/bin/adios_config -l -f)
 ```
 to this:
-```
+```Makefile
 ADIOS_LIBS=$(shell tau_cc.sh -tau:showlibs) $(shell ${ADIOSDIR}/bin/adios_config -l -f)
 ```
 Making sure that the TAU libraries are before the ADIOS libraries (due to the fact that ADIOS is a static library, and TAU needs to overwrite one weak symbol in the ADIOS library). The weak symbol overwriting happens if the strong definition is resolved in the TAU library before the weak one in the ADIOS library. For examples, see [this Makefile example](https://github.com/khuck/sos_flow_experiments/blob/master/Junmin/ImpactTv1betaAdios/Makefile.tau) and/or [this shell script example](http://github.com/khuck/sos_flow_experiments/blob/master/Junmin/readerFull/compile.tau).
