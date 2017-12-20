@@ -4,7 +4,7 @@ _Note - this example assumes that all executables are in the current working dir
 
 _Another Note - On some systems, Slurm allows multiple applications to be launched through_ ```srun``` _per node, so in this example, the nodes in the allocation will be manually split. This is not true for_ ```srun``` _on all systems!_
 
-```
+```bash
 #!/bin/bash
 #SBATCH --nodes=5
 #SBATCH --sockets-per-node=2 
