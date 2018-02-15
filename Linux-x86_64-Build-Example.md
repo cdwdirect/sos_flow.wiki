@@ -18,7 +18,7 @@ cmake \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DCMAKE_INSTALL_PREFIX=${sosdir} \
         -DEVPath_DIR=/path/to/evpath/installation \
-        -SQLite3_DIR=/path/to/sqlite3/installation \
+        -DSQLite3_DIR=/path/to/sqlite3/installation \
         -DCMAKE_C_COMPILER=gcc \
         -DCMAKE_CXX_COMPILER=g++ \
         -DSOS_CLOUD_SYNC_WITH_EVPATH=TRUE \
