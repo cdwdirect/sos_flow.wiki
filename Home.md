@@ -41,10 +41,11 @@ _Quick instructions for building EVPath (chaos libraries):_
 ```bash
 mkdir chaos
 cd chaos
-wget http://www.cc.gatech.edu/systems/projects/EVPath/chaos_bootstrap.pl
-perl ./chaos_bootstrap.pl adios-1.13 /desired/path/to/evpath/installation
-# edit chaos_build_config if necessary
-perl ./chaos_build.pl
+target=/desired/path/to/evpath/installation
+mkdir -p ${target}
+wget https://gtkorvo.github.io/korvo_bootstrap.pl
+perl ./korvo_bootstrap.pl stable ${target}
+perl ./korvo_build.pl
 ```
 
 ### Optional:
